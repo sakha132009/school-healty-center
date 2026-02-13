@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - SCHC</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+  <!-- Background blobs -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="blob b5"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="index.html" class="brand-link" aria-label="Kembali ke landing page">
+        <img class="logo" src="uks-removebg-preview.png" alt="UKS Logo">
+      </a>
+      <div class="schc">SCHC</div>
+    </div>
+
+    <a class="pill-btn" href="register.html">REGISTER</a>
+  </header>
+
+  <main class="stage">
+    <section class="form-area">
+      <form id="loginForm" class="card" autocomplete="on">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="Value" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Value" required />
+        </div>
+
+        <button class="primary" type="submit">LOGIN</button>
+
+        <div class="helper">
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <p class="note">
+          Admin demo: <b>admin@schc.id</b> / <b>admin123</b>
+        </p>
+      </form>
+    </section>
+
+    <!-- Ilustrasi (opsional) -->
+    <img class="illus illus-left" src="assets/medical-items.png" alt="" />
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

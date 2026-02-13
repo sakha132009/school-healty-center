@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - SCHC</title>
+  <link rel="stylesheet" href="register.css" />
+</head>
+
+<body>
+  <!-- Background blobs -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="blob b5"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="index.html" class="brand-link" aria-label="Kembali ke landing page">
+        <img class="logo" src="uks-removebg-preview.png" alt="UKS Logo">
+      </a>
+      <div class="schc">SCHC</div>
+    </div>
+
+    <a class="pill-btn" href="login.html">LOGIN</a>
+  </header>
+
+  <main class="stage">
+    <section class="form-area">
+      <form id="registerForm" class="card" autocomplete="on">
+        <div class="field">
+          <label for="regName">Nama</label>
+          <input id="regName" type="text" placeholder="Value" required />
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" placeholder="Value" required />
+        </div>
+
+        <div class="field">
+          <label for="regPass">Password</label>
+          <input id="regPass" type="password" placeholder="Value" minlength="6" required />
+        </div>
+
+        <div class="field">
+          <label for="regPass2">Password</label>
+          <input id="regPass2" type="password" placeholder="Value" minlength="6" required />
+        </div>
+
+        <button class="primary" type="submit">REGISTER</button>
+
+        <p class="note">Password minimal 6 karakter.</p>
+      </form>
+    </section>
+
+    <!-- Ilustrasi (opsional) -->
+    <img class="illus illus-right" src="assets/nurse.png" alt="" />
+  </main>
+
+  <script src="register.js"></script>
+</body>
+</html>

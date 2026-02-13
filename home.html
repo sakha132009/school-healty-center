@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home - SCHC</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- OVERLAY (untuk drawer/panel/modal) -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- SIDEBAR / DRAWER -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="uks-removebg-preview.png" alt="UKS Logo">
+        <div>
+          <div class="drawer-title">SCHC</div>
+          <div class="drawer-sub">School Health Center</div>
+        </div>
+      </div>
+      <button class="close-btn" id="closeDrawer" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="home.html" class="drawer-link active"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#" class="drawer-link"><i class="fa-solid fa-pills"></i> Data Obat</a>
+      <a href="#" class="drawer-link"><i class="fa-solid fa-notes-medical"></i> Pemeriksaan</a>
+      <a href="#" class="drawer-link"><i class="fa-solid fa-bowl-food"></i> Gizi</a>
+      <a href="#" class="drawer-link"><i class="fa-solid fa-person-running"></i> Aktivitas</a>
+      <a href="#" class="drawer-link"><i class="fa-solid fa-user"></i> Profil</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <button class="drawer-action" id="drawerOpenSettings">
+        <i class="fa-solid fa-gear"></i> Settings
+      </button>
+      <button class="drawer-action danger" id="drawerLogout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- SETTINGS PANEL (kanan) -->
+  <aside class="panel settings-panel" id="settingsPanel" aria-hidden="true">
+    <div class="panel-head">
+      <h3>Settings</h3>
+      <button class="close-btn" id="closeSettings" aria-label="Close settings">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="setting-item">
+        <div>
+          <div class="setting-name">Dark Mode</div>
+          <div class="setting-desc">Ubah tema tampilan</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleTheme">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div>
+          <div class="setting-name">Reduce Motion</div>
+          <div class="setting-desc">Kurangi animasi</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleMotion">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <hr class="sep">
+
+      <div class="account-box">
+        <div class="account-title">Akun</div>
+        <div class="account-row">
+          <span>Email:</span>
+          <strong id="sessionEmail">-</strong>
+        </div>
+      </div>
+
+      <button class="panel-btn danger" id="panelLogout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- SEARCH MODAL -->
+  <section class="modal" id="searchModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button class="close-btn" id="closeSearch" aria-label="Close search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Cari menu (contoh: Obat, Gizi, Profil)..." />
+        </div>
+
+        <div class="search-hint">
+          Hasil akan memfilter kotak menu di bawah.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL MODAL -->
+  <section class="modal" id="callModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Call</h3>
+        <button class="close-btn" id="closeCall" aria-label="Close call">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="call-desc">Pilih nomor yang ingin dihubungi:</p>
+
+        <!-- Ganti nomor sesuai kebutuhan -->
+        <a class="call-item" href="tel:+6281234567890">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <div class="call-name">UKS / SCHC</div>
+            <div class="call-number">+62 812-3456-7890</div>
+          </div>
+        </a>
+
+        <a class="call-item" href="tel:112">
+          <i class="fa-solid fa-truck-medical"></i>
+          <div>
+            <div class="call-name">Darurat</div>
+            <div class="call-number">112</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-side header-left">
+      <button class="icon-btn" id="btnMenu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <button class="icon-btn" id="btnCall" aria-label="Call"><i class="fa-solid fa-phone"></i></button>
+      <button class="icon-btn" id="btnSearch" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <div class="header-center">
+      <img class="uks-logo" src="uks-removebg-preview.png" alt="UKS Logo">
+    </div>
+
+    <div class="header-side header-right">
+      <button class="icon-btn" id="btnSettings" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+      <button class="icon-btn" id="btnLogout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <!-- TITLE STRIP -->
+  <section class="title-strip">
+    <h1>HOME</h1>
+  </section>
+
+  <main>
+    <!-- CAROUSEL -->
+    <section class="carousel">
+      <button class="nav-arrow left" id="prevSlide" aria-label="Previous">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- ganti sesuai gambar kamu -->
+          <article class="carousel-item"><img src="assets/slide-1.jpg" alt="Slide 1"></article>
+          <article class="carousel-item"><img src="assets/slide-2.jpg" alt="Slide 2"></article>
+          <article class="carousel-item"><img src="assets/slide-3.jpg" alt="Slide 3"></article>
+          <article class="carousel-item"><img src="assets/slide-4.jpg" alt="Slide 4"></article>
+        </div>
+      </div>
+
+      <button class="nav-arrow right" id="nextSlide" aria-label="Next">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </section>
+
+    <!-- GRID MENU -->
+    <section class="grid-area">
+      <div class="grid-bg" aria-hidden="true"></div>
+
+      <div class="card-grid" id="menuGrid">
+        <!-- data-name dipakai untuk search filter -->
+        <a class="menu-card" href="#" data-name="Data Obat"></a>
+        <a class="menu-card" href="#" data-name="Pemeriksaan"></a>
+        <a class="menu-card" href="#" data-name="Gizi"></a>
+        <a class="menu-card" href="#" data-name="Aktivitas"></a>
+        <a class="menu-card" href="#" data-name="Edukasi"></a>
+        <a class="menu-card" href="#" data-name="Artikel"></a>
+        <a class="menu-card" href="#" data-name="Laporan"></a>
+        <a class="menu-card" href="#" data-name="Profil"></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>

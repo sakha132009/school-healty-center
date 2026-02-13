@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Home - SCHC</title>
+
+  <link rel="stylesheet" href="admin-home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- overlay -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- SETTINGS PANEL -->
+  <aside class="settings" id="settings" aria-hidden="true">
+    <div class="panel-head">
+      <h3>Settings</h3>
+      <button class="icon-btn small" id="closeSettings" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="row">
+        <span>Email</span>
+        <strong id="sessionEmail">-</strong>
+      </div>
+      <div class="row">
+        <span>Role</span>
+        <strong id="sessionRole">-</strong>
+      </div>
+
+      <hr class="sep">
+
+      <button class="danger-btn" id="panelLogout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL (Tambah/Edit) -->
+  <section class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Tambah Data</h3>
+        <button class="icon-btn small" id="closeModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="modalForm" class="modal-body">
+        <input type="hidden" id="modalEntity" />
+        <input type="hidden" id="modalId" />
+
+        <div class="form-grid" id="modalFields">
+          <!-- fields di-render dari JS -->
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" id="cancelModal">Batal</button>
+          <button type="submit" class="btn primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TOP HEADER -->
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="uks-removebg-preview.png" alt="UKS Logo">
+      <div class="brand-title">SCHC</div>
+    </div>
+
+    <button class="icon-btn" id="openSettings" aria-label="Settings">
+      <i class="fa-solid fa-gear"></i>
+    </button>
+  </header>
+
+  <!-- LAYOUT -->
+  <main class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="avatar"></div>
+        <div class="role">Admin</div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#" class="side-link active" data-view="dashboard">Dasbord</a>
+        <a href="#" class="side-link" data-view="siswaAccount">Siswa Acount</a>
+        <a href="#" class="side-link" data-view="guruAccount">Guru Acount</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="content">
+      <!-- VIEW: DASHBOARD -->
+      <div class="view" id="view-dashboard">
+        <div class="tiles">
+          <button class="tile" data-open="dataSiswa">
+            <span>DATA<br>SISWA</span>
+          </button>
+          <button class="tile" data-open="dataPengguna">
+            <span>DATA<br>PENGGUNA</span>
+          </button>
+          <button class="tile" disabled><span></span></button>
+
+          <button class="tile" disabled><span></span></button>
+          <button class="tile" disabled><span></span></button>
+          <button class="tile" disabled><span></span></button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total Siswa</div>
+            <div class="stat-value" id="statSiswa">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Pengguna</div>
+            <div class="stat-value" id="statPengguna">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Guru</div>
+            <div class="stat-value" id="statGuru">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: DATA SISWA -->
+      <div class="view hidden" id="view-dataSiswa">
+        <div class="view-head">
+          <h2>Data Siswa</h2>
+          <div class="actions">
+            <input class="search" id="searchSiswa" placeholder="Cari siswa..." />
+            <button class="btn primary" id="addSiswa"><i class="fa-solid fa-plus"></i> Tambah</button>
+            <button class="btn ghost" id="backFromSiswa"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="tableSiswa">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>NIS</th>
+                <th>Kelamin</th>
+                <th style="width:140px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VIEW: DATA PENGGUNA (hasil register) -->
+      <div class="view hidden" id="view-dataPengguna">
+        <div class="view-head">
+          <h2>Data Pengguna</h2>
+          <div class="actions">
+            <input class="search" id="searchPengguna" placeholder="Cari pengguna..." />
+            <button class="btn ghost" id="backFromPengguna"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="tablePengguna">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th style="width:140px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">Data ini diambil dari localStorage <code>schc_users</code> (hasil register).</p>
+      </div>
+
+      <!-- VIEW: SISWA ACCOUNT (mengarah ke data siswa) -->
+      <div class="view hidden" id="view-siswaAccount">
+        <div class="view-head">
+          <h2>Siswa Acount</h2>
+          <div class="actions">
+            <button class="btn primary" id="openDataSiswa"><i class="fa-solid fa-table"></i> Buka Data Siswa</button>
+          </div>
+        </div>
+        <div class="box">
+          Halaman ini bisa kamu isi fitur akun siswa (reset password, aktivasi akun, dll).
+          Untuk demo, tombol di atas membuka Data Siswa.
+        </div>
+      </div>
+
+      <!-- VIEW: GURU ACCOUNT -->
+      <div class="view hidden" id="view-guruAccount">
+        <div class="view-head">
+          <h2>Guru Acount</h2>
+          <div class="actions">
+            <input class="search" id="searchGuru" placeholder="Cari guru..." />
+            <button class="btn primary" id="addGuru"><i class="fa-solid fa-plus"></i> Tambah</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="tableGuru">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>NIP</th>
+                <th>Mapel</th>
+                <th style="width:140px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bottom-bar" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="admin-home.js"></script>
+</body>
+</html>
